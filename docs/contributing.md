@@ -19,6 +19,7 @@ Haz cualquier descarga temporal y revisión dentro de `.cache/` de este reposito
 - Copia la carpeta completa de una Skill seleccionada a `skills/external/<id>/`, con sus referencias y scripts originales.
 - Conserva agentes originales en `agents/upstream/`. Si es necesario, añade la adaptación compatible a `agents/codex/` y registra qué campos se han transformado u omitido.
 - Registra en `catalog/` un identificador estable, tipo, nombre, ruta local, origen, commit completo, ruta de origen, licencia, categorías y decisión de revisión. Usa la estructura real de los registros existentes.
+- En `catalog/components.json`, resume el propósito y los resultados en `discovery.purpose` y `discovery.outcomes`. Registra los requisitos en `requirements` y, cuando estén verificados, los permisos, efectos y versiones de Codex en `discovery.permissions`, `discovery.side_effects` y `discovery.codex_versions`. Incluye solo metadatos breves. La CLI descubre registros aprobados con su archivo de integridad sin mantener una lista adicional.
 - Actualiza los registros de integridad con los archivos efectivamente aprobados. Un hash detecta cambios; no sustituye la revisión ni autentica por sí solo el origen.
 - Añade el identificador a los perfiles apropiados y documenta requisitos o límites que afecten al operador.
 

@@ -2,9 +2,11 @@
 
 [Leer en español](docs/README.es.md)
 
-A private, versioned library of reusable third-party Skills, specialized agents and MCP integration recipes for OpenAI Codex. Upstream components are selected and reviewed before inclusion; original files, licenses and immutable Git commits remain traceable.
+A versioned library of reusable third-party Skills, specialized agents and MCP integration recipes for OpenAI Codex. Upstream components are selected and reviewed before inclusion. Original files, licenses and immutable Git commits remain traceable.
 
 The library covers SysAdmin, DevOps, development, WordPress, Microsoft 365, security, and AI automation where suitable components are available. [Research and selection decisions](docs/research.md) record coverage and exclusions. Installing a profile never starts an MCP server or changes infrastructure.
+
+The [provider contract](docs/architecture.md#provider-contract-v1) documents local on-demand discovery. The [backlog](docs/planning/backlog.md) and [checkpoint](docs/status/current.md) track delivery.
 
 ## Requirements
 
@@ -13,6 +15,16 @@ The library covers SysAdmin, DevOps, development, WordPress, Microsoft 365, secu
 - Linux, macOS or WSL for the Bash entry point. Native Windows installation is not verified.
 
 Installation and local validation use the checked-in collection and need no network. Checking upstream updates and connecting MCP servers require network access. Individual Skills may require additional tools; inspect their instructions before use.
+
+## Find a capability without installing it
+
+```bash
+./scripts/library.sh discover --contract 1 --task "Review a Docker Compose configuration" --kind skill
+```
+
+Pass the chosen candidate's `reference.id` and `reference.version` to `resolve --contract 1 --id … --version …`. Resolve checks the selected files against the approved SHA-256 lock and returns the local entry point in `artifact.path`.
+
+To get suggestions from a project's technology markers, run `./scripts/library.sh project --target /path/to/project`. This read-only command accepts project-local profile overrides in `.internal-ai-library.json`. [Project detection and profiles](docs/architecture.md#project-detection-and-profiles)
 
 ## Start safely inside this repository
 

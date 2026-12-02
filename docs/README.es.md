@@ -2,9 +2,11 @@
 
 [Read in English](../README.md)
 
-Biblioteca privada y versionada de Skills externas, agentes especializados y recetas de integración MCP para OpenAI Codex. Los componentes se seleccionan y revisan antes de incorporarlos; se conservan los archivos originales, las licencias y la trazabilidad hasta commits inmutables.
+Biblioteca versionada de Skills externas, agentes especializados y recetas de integración MCP para OpenAI Codex. Los componentes se seleccionan y revisan antes de incorporarlos. Se conservan los archivos originales, las licencias y la trazabilidad hasta commits inmutables.
 
 La colección cubre SysAdmin, DevOps, desarrollo, WordPress, Microsoft 365, seguridad e IA y automatización cuando existen componentes adecuados. La [investigación y las decisiones de selección](research.md) registran cobertura y exclusiones. Instalar un perfil no inicia servidores MCP ni modifica infraestructura.
+
+El [contrato del proveedor](architecture.md#provider-contract-v1) documenta el descubrimiento local bajo demanda. El [plan de trabajo](planning/backlog.md) y el [estado actual](status/current.md) recogen el avance.
 
 ## Requisitos
 
@@ -13,6 +15,16 @@ La colección cubre SysAdmin, DevOps, desarrollo, WordPress, Microsoft 365, segu
 - Linux, macOS o WSL para el punto de entrada Bash. La instalación nativa en Windows no está verificada.
 
 La instalación y la validación local usan la colección incluida y no necesitan red. Consultar actualizaciones y conectar servidores MCP requiere acceso a red. Cada Skill puede necesitar herramientas adicionales; consulta sus instrucciones antes de utilizarla.
+
+## Buscar un recurso sin instalarlo
+
+```bash
+./scripts/library.sh discover --contract 1 --task "Review a Docker Compose configuration" --kind skill
+```
+
+Pasa `reference.id` y `reference.version` del resultado elegido a `resolve --contract 1 --id … --version …`. La resolución comprueba los archivos seleccionados con el registro SHA-256 aprobado y devuelve la ruta de entrada local en `artifact.path`.
+
+Para obtener sugerencias a partir de los indicadores tecnológicos de un proyecto, ejecuta `./scripts/library.sh project --target /ruta/al/proyecto`. Este comando de solo lectura admite ajustes de perfil en el archivo local `.internal-ai-library.json`. [Detección y perfiles](architecture.md#project-detection-and-profiles)
 
 ## Primer uso dentro de este repositorio
 

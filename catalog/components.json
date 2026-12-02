@@ -26,7 +26,14 @@
       },
       "requirements": [
         "Debian/Ubuntu command-line utilities; authorized target"
-      ]
+      ],
+      "discovery": {
+        "purpose": "Diagnose failures on Debian or Ubuntu",
+        "outcomes": [
+          "Evidence-backed service diagnosis"
+        ],
+        "permissions": "Authorize any service or configuration changes separately"
+      }
     },
     {
       "id": "sysadmin-monitor",
@@ -52,7 +59,14 @@
       },
       "requirements": [
         "Debian/Ubuntu command-line utilities; authorized target"
-      ]
+      ],
+      "discovery": {
+        "purpose": "Inspect Debian or Ubuntu system health",
+        "outcomes": [
+          "Read-only health summary"
+        ],
+        "side_effects": "Read-only diagnostics"
+      }
     },
     {
       "id": "sysadmin-performance",
@@ -78,7 +92,14 @@
       },
       "requirements": [
         "Debian/Ubuntu; optional sysstat, ifstat, smartmontools"
-      ]
+      ],
+      "discovery": {
+        "purpose": "Investigate Linux performance bottlenecks",
+        "outcomes": [
+          "Bottleneck diagnosis and before-and-after measurements"
+        ],
+        "permissions": "Authorize any system tuning separately"
+      }
     },
     {
       "id": "docker-compose-patterns",
@@ -104,7 +125,18 @@
       },
       "requirements": [
         "Docker Compose v2 for live validation"
-      ]
+      ],
+      "discovery": {
+        "purpose": "Review, create or debug Docker Compose configurations",
+        "outcomes": [
+          "Compose configuration review and validation"
+        ],
+        "codex_versions": [
+          "0.171.0-alpha.13.2"
+        ],
+        "permissions": "Authorization for live Docker access",
+        "side_effects": "Optional helper reads and validates Compose configuration"
+      }
     },
     {
       "id": "docker-build-strategies",
@@ -130,7 +162,15 @@
       },
       "requirements": [
         "Docker engine for optional build helper"
-      ]
+      ],
+      "discovery": {
+        "purpose": "Review and optimize Dockerfiles and container builds",
+        "outcomes": [
+          "Smaller, more maintainable container images"
+        ],
+        "permissions": "Authorize the local image build separately",
+        "side_effects": "Optional helper builds an image"
+      }
     },
     {
       "id": "docker-destructive-guardrails",
@@ -156,7 +196,15 @@
       },
       "requirements": [
         "Docker CLI only for authorized live operations"
-      ]
+      ],
+      "discovery": {
+        "purpose": "Review destructive Docker operations before execution",
+        "outcomes": [
+          "Data-loss assessment and safer operation plan"
+        ],
+        "permissions": "Explicit authorization for destructive Docker operations",
+        "side_effects": "A destructive Docker command can delete state"
+      }
     },
     {
       "id": "ansible-ops",
@@ -183,7 +231,13 @@
       },
       "requirements": [
         "Ansible; ansible-lint/yamllint for actual playbook checks"
-      ]
+      ],
+      "discovery": {
+        "purpose": "Review and maintain Ansible playbooks, roles and inventory",
+        "outcomes": [
+          "Idempotent automation and playbook validation"
+        ]
+      }
     },
     {
       "id": "systematic-debugging",
@@ -209,7 +263,13 @@
       },
       "requirements": [
         "Project-specific test runner; included test-driven-development and verification-before-completion workflows"
-      ]
+      ],
+      "discovery": {
+        "purpose": "Investigate bugs and test failures before proposing fixes",
+        "outcomes": [
+          "Evidence-backed root cause"
+        ]
+      }
     },
     {
       "id": "test-driven-development",
@@ -235,7 +295,13 @@
       },
       "requirements": [
         "Project-specific test runner"
-      ]
+      ],
+      "discovery": {
+        "purpose": "Use test-driven development for features and fixes",
+        "outcomes": [
+          "Regression coverage and verified implementation"
+        ]
+      }
     },
     {
       "id": "verification-before-completion",
@@ -261,7 +327,13 @@
       },
       "requirements": [
         "Project-specific validation commands"
-      ]
+      ],
+      "discovery": {
+        "purpose": "Check evidence before reporting completion",
+        "outcomes": [
+          "Verified pass or failure status"
+        ]
+      }
     },
     {
       "id": "wp-project-triage",
@@ -287,7 +359,13 @@
       },
       "requirements": [
         "Node.js for optional inspection helpers; WordPress 7.0+/PHP target compatibility; WP-CLI for live queries"
-      ]
+      ],
+      "discovery": {
+        "purpose": "Identify the type and tooling of a WordPress project",
+        "outcomes": [
+          "Structured repository inspection report"
+        ]
+      }
     },
     {
       "id": "wp-wpcli-and-ops",
@@ -313,7 +391,13 @@
       },
       "requirements": [
         "Node.js for optional inspection helpers; WordPress 7.0+/PHP target compatibility; WP-CLI for live queries"
-      ]
+      ],
+      "discovery": {
+        "purpose": "Plan and perform authorized WordPress CLI operations",
+        "outcomes": [
+          "Verified WP-CLI commands for site maintenance"
+        ]
+      }
     },
     {
       "id": "wp-rest-api",
@@ -339,7 +423,13 @@
       },
       "requirements": [
         "Node.js for optional inspection helpers; WordPress 7.0+/PHP target compatibility; WP-CLI for live queries"
-      ]
+      ],
+      "discovery": {
+        "purpose": "Develop and review WordPress REST API endpoints",
+        "outcomes": [
+          "Validated routes with permission checks"
+        ]
+      }
     },
     {
       "id": "wp-plugin-development",
@@ -365,7 +455,13 @@
       },
       "requirements": [
         "Node.js for optional inspection helpers; WordPress 7.0+/PHP target compatibility; WP-CLI for live queries"
-      ]
+      ],
+      "discovery": {
+        "purpose": "Develop and maintain WordPress plugins",
+        "outcomes": [
+          "Plugin lifecycle, settings and packaging guidance"
+        ]
+      }
     },
     {
       "id": "wp-block-development",
@@ -391,7 +487,13 @@
       },
       "requirements": [
         "Node.js for optional inspection helpers; WordPress 7.0+/PHP target compatibility; WP-CLI for live queries"
-      ]
+      ],
+      "discovery": {
+        "purpose": "Develop and maintain WordPress Gutenberg blocks",
+        "outcomes": [
+          "Block registration, rendering and migration guidance"
+        ]
+      }
     },
     {
       "id": "wp-performance",
@@ -417,7 +519,13 @@
       },
       "requirements": [
         "Node.js for optional inspection helpers; WordPress 7.0+/PHP target compatibility; WP-CLI for live queries"
-      ]
+      ],
+      "discovery": {
+        "purpose": "Investigate WordPress backend performance",
+        "outcomes": [
+          "Profiling findings and proposed optimizations"
+        ]
+      }
     },
     {
       "id": "clim365",
@@ -443,7 +551,15 @@
       },
       "requirements": [
         "Separately installed CLI for Microsoft 365 (m365); user-authorized authentication/permissions"
-      ]
+      ],
+      "discovery": {
+        "purpose": "Administer Microsoft 365 through the PnP CLI",
+        "outcomes": [
+          "Tenant queries and authorized operations"
+        ],
+        "permissions": "Tenant authentication and task-scoped authorization",
+        "side_effects": "Selected CLI actions may read or change tenant data"
+      }
     },
     {
       "id": "mcp-builder",
@@ -464,7 +580,14 @@
       },
       "requirements": [
         "No runtime for guide; optional harness needs Python dependencies + Anthropic API + authorized MCP target"
-      ]
+      ],
+      "discovery": {
+        "purpose": "Design and build Model Context Protocol servers",
+        "outcomes": [
+          "MCP tool and server implementation guidance"
+        ],
+        "side_effects": "Optional evaluation harness calls an external model and target MCP tools"
+      }
     },
     {
       "id": "sharp-edges",
@@ -491,7 +614,13 @@
       },
       "requirements": [
         "No external runtime required for direct review; optional upstream agent not included"
-      ]
+      ],
+      "discovery": {
+        "purpose": "Review APIs and configuration for unsafe defaults",
+        "outcomes": [
+          "Findings on error-prone interfaces and settings"
+        ]
+      }
     },
     {
       "id": "supply-chain-risk-auditor",
@@ -518,7 +647,15 @@
       },
       "requirements": [
         "Python 3.11+ for optional collector; outbound registry/advisory metadata access; optional gh/pip-audit"
-      ]
+      ],
+      "discovery": {
+        "purpose": "Review software dependencies for supply-chain risk",
+        "outcomes": [
+          "Dependency advisory and maintenance findings"
+        ],
+        "permissions": "Approve outbound disclosure of dependency names",
+        "side_effects": "Optional collector can query registries, read local authentication and write cache or reports"
+      }
     },
     {
       "id": "agent-windows-infra-admin",
@@ -536,6 +673,12 @@
       "review": {
         "status": "approved",
         "notes": "Native TOML original retained. Reviewed responsibilities and production-safety language. Library adapter preserves developer_instructions and adds shared safety/skill guidance, strips pinned model/reasoning/sandbox overrides to inherit the operator session. No capability/tool access implied by role name."
+      },
+      "discovery": {
+        "purpose": "Delegate a bounded Windows infrastructure task",
+        "outcomes": [
+          "Windows, Active Directory, DNS, DHCP or Group Policy administration"
+        ]
       }
     },
     {
@@ -555,6 +698,12 @@
       "review": {
         "status": "approved",
         "notes": "Native TOML original retained. Reviewed responsibilities and production-safety language. Library adapter preserves developer_instructions and adds shared safety/skill guidance, strips pinned model/reasoning/sandbox overrides to inherit the operator session. No capability/tool access implied by role name."
+      },
+      "discovery": {
+        "purpose": "Delegate a bounded CI, deployment or release task",
+        "outcomes": [
+          "Pipeline or environment configuration changes"
+        ]
       }
     },
     {
@@ -573,6 +722,12 @@
       "review": {
         "status": "approved",
         "notes": "Native TOML original retained. Reviewed responsibilities and production-safety language. Library adapter preserves developer_instructions and adds shared safety/skill guidance, strips pinned model/reasoning/sandbox overrides to inherit the operator session. No capability/tool access implied by role name."
+      },
+      "discovery": {
+        "purpose": "Delegate a feature or fix spanning frontend and backend",
+        "outcomes": [
+          "Integrated application changes"
+        ]
       }
     },
     {
@@ -591,6 +746,12 @@
       "review": {
         "status": "approved",
         "notes": "Native TOML original retained. Reviewed responsibilities and production-safety language. Library adapter preserves developer_instructions and adds shared safety/skill guidance, strips pinned model/reasoning/sandbox overrides to inherit the operator session. No capability/tool access implied by role name."
+      },
+      "discovery": {
+        "purpose": "Delegate a bounded defensive security review",
+        "outcomes": [
+          "Prioritized code and configuration findings"
+        ]
       }
     },
     {
@@ -610,6 +771,12 @@
       "review": {
         "status": "approved",
         "notes": "Native TOML original retained. Reviewed responsibilities and production-safety language. Library adapter preserves developer_instructions and adds shared safety/skill guidance, strips pinned model/reasoning/sandbox overrides to inherit the operator session. No capability/tool access implied by role name."
+      },
+      "discovery": {
+        "purpose": "Delegate bounded production incident triage",
+        "outcomes": [
+          "Evidence-backed triage and containment plan"
+        ]
       }
     },
     {
@@ -628,6 +795,12 @@
       "review": {
         "status": "approved",
         "notes": "Native TOML original retained. Reviewed responsibilities and production-safety language. Library adapter preserves developer_instructions and adds shared safety/skill guidance, strips pinned model/reasoning/sandbox overrides to inherit the operator session. No capability/tool access implied by role name."
+      },
+      "discovery": {
+        "purpose": "Delegate bounded WordPress development or debugging",
+        "outcomes": [
+          "Scoped WordPress changes and validation"
+        ]
       }
     },
     {
@@ -646,6 +819,12 @@
       "review": {
         "status": "approved",
         "notes": "Native TOML original retained. Reviewed responsibilities and production-safety language. Library adapter preserves developer_instructions and adds shared safety/skill guidance, strips pinned model/reasoning/sandbox overrides to inherit the operator session. No capability/tool access implied by role name."
+      },
+      "discovery": {
+        "purpose": "Delegate bounded Microsoft 365 administration",
+        "outcomes": [
+          "Exchange, Teams, SharePoint or identity guidance"
+        ]
       }
     }
   ]
